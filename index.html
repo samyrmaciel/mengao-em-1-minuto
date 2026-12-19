@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mengão em 1 Minuto — Painel da Juju</title>
+<meta name="description" content="Cole a notícia, escolha o tom e peça o vídeo da Juju para o Mengão em 1 Minuto.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000'/%3E%3Crect y='18' width='100' height='16' fill='%23e10600'/%3E%3Crect y='50' width='100' height='16' fill='%23e10600'/%3E%3Ctext x='50' y='86' font-size='34' font-family='Arial Black' font-weight='900' fill='white' text-anchor='middle'%3EM1%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#e10600;--red2:#ff2b1f;--black:#0b0b0f;--card:#16161e;--line:#2a2a36;--text:#f5f5f7;--muted:#a7a7b5;--gold:#ffc72c}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--black);color:var(--text);min-height:100dvh}
+.stripes{height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 46px,#000 46px 92px)}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 48px}
+header{display:flex;align-items:center;gap:12px;padding:10px 0 18px}
+.logo{width:52px;height:52px;border-radius:14px;background:#000;border:2px solid var(--red);display:grid;place-items:center;font-weight:900;font-style:italic;font-size:19px;box-shadow:0 8px 24px rgba(225,6,0,.35)}
+.logo span{color:var(--red2)}
+header h1{font-size:21px;line-height:1.05;text-transform:uppercase;letter-spacing:.4px;font-style:italic}
+header h1 em{color:var(--red2)}
+header p{color:var(--muted);font-size:13px;margin-top:3px}
+.live{margin-left:auto;background:var(--red);color:#fff;font-weight:800;font-size:11px;letter-spacing:1.5px;padding:7px 10px;border-radius:999px;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero{display:grid;gap:18px}
+@media(min-width:820px){.hero{grid-template-columns:1.15fr .85fr;align-items:stretch}}
+.panel{background:linear-gradient(180deg,#1a1a24,#12121a);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.kicker{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.panel h2{font-size:clamp(28px,6vw,44px);line-height:1.02;font-style:italic;text-transform:uppercase;margin:8px 0 10px}
+.panel h2 em{color:var(--red2)}
+.panel .sub{color:var(--muted);line-height:1.5;font-size:15px;margin-bottom:20px}
+label{font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;display:block;margin:18px 0 9px}
+textarea{width:100%;min-height:132px;resize:vertical;background:#0d0d13;border:1.5px solid var(--line);border-radius:16px;color:var(--text);padding:15px;font:inherit;font-size:16px;line-height:1.45;outline:none}
+textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(225,6,0,.18)}
+textarea::placeholder{color:#6d6d7d}
+.tones{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tone{appearance:none;border:1.5px solid var(--line);background:#0d0d13;color:var(--muted);border-radius:15px;padding:13px 6px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;transition:.15s}
+.tone small{display:block;font-weight:600;font-size:11px;margin-top:3px;color:#777788}
+.tone[aria-pressed="true"]{background:linear-gradient(180deg,var(--red2),var(--red));border-color:var(--red2);color:#fff;box-shadow:0 10px 26px rgba(225,6,0,.35)}
+.tone[aria-pressed="true"] small{color:#ffd9d6}
+.cta{width:100%;margin-top:22px;border:0;border-radius:17px;padding:18px;background:linear-gradient(180deg,var(--red2),#b90500);color:#fff;font:inherit;font-size:18px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;box-shadow:0 16px 36px rgba(225,6,0,.4);transition:.15s}
+.cta:active{transform:scale(.985)}
+.cta:disabled{opacity:.45;box-shadow:none}
+.note{color:var(--muted);font-size:13px;line-height:1.5;text-align:center;margin-top:13px}
+.result{display:none;margin-top:18px;background:#0d0d13;border:1px dashed #4a2b2b;border-radius:17px;padding:16px}
+.result.show{display:block}
+.result h3{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin-bottom:9px}
+.result pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.55;color:#e8e8ef;max-height:190px;overflow:auto}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.btn{border:1.5px solid var(--line);background:#1b1b26;color:var(--text);border-radius:13px;padding:13px 8px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;text-align:center}
+.btn.primary{background:#128c4b;border-color:#128c4b;color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#fff;color:#111;font-weight:800;padding:13px 18px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:.25s;z-index:9;font-size:14px;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.juju{position:relative;border-radius:24px;overflow:hidden;min-height:420px;border:1px solid var(--line);background:#111}
+.juju img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.juju::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.88) 88%)}
+.juju .cap{position:absolute;z-index:2;left:20px;right:20px;bottom:20px}
+.juju .cap b{font-size:30px;font-style:italic;text-transform:uppercase;display:block;line-height:1}
+.juju .cap b em{color:var(--red2)}
+.juju .cap p{color:#d8d8e2;margin-top:7px;line-height:1.45;font-size:14px}
+.badge{position:absolute;z-index:2;top:16px;left:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);padding:8px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1px}
+section{margin-top:26px}
+section>h2{font-size:20px;font-style:italic;text-transform:uppercase;margin-bottom:6px}
+section>h2 em{color:var(--red2)}
+section>p{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:15px}
+.steps{display:grid;gap:11px}
+@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px}
+.step n{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--red);font-weight:900;font-style:italic;margin-bottom:12px}
+.step b{display:block;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14px;line-height:1.5}
+.videos{display:grid;gap:12px}
+@media(min-width:700px){.videos{grid-template-columns:repeat(3,1fr)}}
+.video{aspect-ratio:9/13;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,#262633,#101018 60%);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:17px}
+.video::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(225,6,0,.16) 0 34px,transparent 34px 68px)}
+.video div{position:relative}
+.video small{color:var(--gold);font-weight:800;letter-spacing:1.4px;text-transform:uppercase;font-size:11px}
+.video b{display:block;font-size:19px;line-height:1.2;margin-top:6px;font-style:italic}
+.video p{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.45}
+footer{color:#6d6d7d;text-align:center;font-size:12.5px;line-height:1.6;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="stripes"></div>
+<div class="wrap">
+<header>
+  <div class="logo">M<span>1</span></div>
+  <div><h1>Mengão <em>em 1 Minuto</em></h1><p>Painel de criação com a Juju</p></div>
+  <div class="live"><i></i>AO VIVO</div>
+</header>
+
+<main class="hero">
+  <div class="panel">
+    <div class="kicker">Notícia → vídeo</div>
+    <h2>Qual é a <em>notícia</em> de hoje?</h2>
+    <p class="sub">Cole a notícia, o link ou só o tema. Escolha o tom e peça: a Juju apresenta em vídeo vertical, pronto para o TikTok.</p>
+
+    <label for="news">Notícia, link ou tema</label>
+    <textarea id="news" placeholder="Ex.: Flamengo fez proposta por um reforço… cole aqui a notícia ou o link"></textarea>
+
+    <label>Tom do vídeo</label>
+    <div class="tones" role="group" aria-label="Tom do vídeo">
+      <button class="tone" data-tone="empolgado" aria-pressed="true">🔥 Empolgado<small>energia de torcida</small></button>
+      <button class="tone" data-tone="polêmico" aria-pressed="false">💣 Polêmico<small>para gerar debate</small></button>
+      <button class="tone" data-tone="informativo" aria-pressed="false">📰 Informativo<small>direto ao ponto</small></button>
+    </div>
+
+    <button class="cta" id="create">▶ Criar vídeo com a Juju</button>
+    <p class="note">O pedido vai para produção e o vídeo volta <b>aguardando sua aprovação</b> — nada é postado sem você aprovar.</p>
+
+    <div class="result" id="result">
+      <h3>Pedido pronto</h3>
+      <pre id="order"></pre>
+      <div class="actions">
+        <button class="btn" id="copy">📋 Copiar pedido</button>
+        <button class="btn primary" id="share">Compartilhar ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="juju">
+    <img src="assets/juju.jpg" alt="Juju, apresentadora do Mengão em 1 Minuto, no estádio com microfone">
+    <div class="badge">🎙️ APRESENTADORA</div>
+    <div class="cap"><b>Com vocês, <em>a Juju</em></b><p>A notícia do Mengão em até 1 minuto: rápida, direta e com a cara da Nação.</p></div>
+  </aside>
+</main>
+
+<section>
+  <h2>Como <em>funciona</em></h2>
+  <p>Três passos, sem complicação.</p>
+  <div class="steps">
+    <div class="step"><n>1</n><b>Cole a notícia</b><p>Link, texto colado ou só o tema — do jeito que você viu.</p></div>
+    <div class="step"><n>2</n><b>Escolha o tom</b><p>Empolgado, polêmico ou informativo, conforme o assunto.</p></div>
+    <div class="step"><n>3</n><b>Aprove e poste</b><p>O vídeo volta pronto aguardando sua aprovação. Você decide se vai ao ar.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Últimos <em>vídeos</em></h2>
+  <p>Vitrine do canal — os próximos vídeos aprovados aparecem aqui.</p>
+  <div class="videos">
+    <div class="video"><div><small>Em breve</small><b>Seu próximo vídeo aqui</b><p>Peça um vídeo acima e ele entra na fila de produção.</p></div></div>
+    <div class="video"><div><small>Formato</small><b>Vertical 9:16</b><p>Feito para TikTok, Reels e Shorts, com legendas.</p></div></div>
+    <div class="video"><div><small>Regra do canal</small><b>Nada sem aprovação</b><p>Rumor é rumor, fato é fato — e quem manda postar é você.</p></div></div>
+  </div>
+</section>
+
+<footer>Mengão em 1 Minuto • canal de torcedor, sem vínculo oficial com o clube<br>Feito para produzir rápido — e aprovar antes de postar.</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const news=document.getElementById('news'),result=document.getElementById('result'),order=document.getElementById('order'),toast=document.getElementById('toast');
+let tone='empolgado';
+document.querySelectorAll('.tone').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tone').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');tone=b.dataset.tone;
+}));
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)}
+function buildOrder(){
+  const text=news.value.trim();
+  if(!text){showToast('Cole a notícia, o link ou o tema primeiro');news.focus();return null}
+  return 'Jarvis, cria um vídeo do Mengão em 1 Minuto com a Juju.\nTom: '+tone+'.\nNotícia/tema: '+text+'\nDeixa o vídeo aguardando minha aprovação, sem postar.';
+}
+document.getElementById('create').addEventListener('click',async()=>{
+  const text=buildOrder();if(!text)return;
+  order.textContent=text;result.classList.add('show');
+  result.scrollIntoView({behavior:'smooth',block:'nearest'});
+  try{await navigator.clipboard.writeText(text);showToast('Pedido copiado — cole no chat do Jarvis')}catch(e){showToast('Pedido pronto — toque em copiar')}
+});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const text=buildOrder();if(!text)return;
+  try{await navigator.clipboard.writeText(text);showToast('Pedido copiado')}catch(e){showToast('Selecione o texto e copie manualmente')}
+});
+document.getElementById('share').addEventListener('click',async()=>{
+  const text=buildOrder();if(!text)return;
+  if(navigator.share){try{await navigator.share({title:'Mengão em 1 Minuto',text})}catch(e){}}
+  else{window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
+});
+</script>
+</body>
+</html>
